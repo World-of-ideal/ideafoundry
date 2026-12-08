@@ -1794,10 +1794,10 @@ hachure-fill@^0.5.2:
   resolved "https://registry.yarnpkg.com/hachure-fill/-/hachure-fill-0.5.2.tgz#d19bc4cc8750a5962b47fb1300557a85fcf934cc"
   integrity sha512-3GKBOn+m2LX9iq+JC1064cSFprJY4jL1jCXTcpnfER5HYE2l/4EfWSGzkPa/ZDBmYI0ZOEj5VHV/eKnPGkHuOg==
 
-hyperformula@^3.5.0:
-  version "3.5.0"
-  resolved "https://registry.yarnpkg.com/hyperformula/-/hyperformula-3.5.0.tgz#c4e94c029c12d0fe1241925227ad96064dc25780"
-  integrity sha512-wV0IpiVEG1L36UGUR2vAROEWNVgOQDlTUyZTL67v75JuzSWh0ANEONuoKqdhHdhd94Uo2A1EVk9q8LZabYNDkw==
+hyperformula@^4.0.0:
+  version "4.0.0"
+  resolved "https://registry.yarnpkg.com/hyperformula/-/hyperformula-4.0.0.tgz#1bad5ecfec349f2397f7757dc5e41185ef27f4b1"
+  integrity sha512-gUm3u9U5PPN6yhfyqdAdqacYq976atmRRZdgr28P+mPe4XuWqfrU0sskOxR49zV/r0I01OaatGCZWE757XOdag==
   dependencies:
     chevrotain "^6.5.0"
     tiny-emitter "^2.1.0"
