@@ -52,7 +52,7 @@ gem "actionmailbox", "~> 8.1.4"
 gem "actiontext", "~> 8.1.4"
 
 # Image processing for Active Storage variants
-gem "image_processing", "~> 2.2"
+gem "image_processing", "~> 2.3"
 gem "ruby-vips", "~> 2.3"
 
 # ZIP file handling for exports
