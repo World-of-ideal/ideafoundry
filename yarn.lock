@@ -341,10 +341,10 @@
     "@iconify/types" "^2.0.0"
     import-meta-resolve "^4.2.0"
 
-"@mediapipe/tasks-vision@1.2.3":
-  version "1.2.3"
-  resolved "https://registry.yarnpkg.com/@mediapipe/tasks-vision/-/tasks-vision-1.2.3.tgz#269f616515f3e244c9812e7738aa71551cbd9822"
-  integrity sha512-sxJyfhbN+EamexhaaCmUlw7v8vWWMum7VDsORe6d4c8Dk/xlI4qiIgoSw9cE9hpvYhVRRVLIA8y605FbqWkNeQ==
+"@mediapipe/tasks-vision@1.4.0":
+  version "1.4.0"
+  resolved "https://registry.yarnpkg.com/@mediapipe/tasks-vision/-/tasks-vision-1.4.0.tgz#754956c9b81a46afe24315aae176853dec754bdf"
+  integrity sha512-XWynWyK9Zv9b7EjFt9gIRLe9GYUubpi0r7y8Tsr/4uoharaPxG1SpntU8l0XT47QenylzuvXnjQBzgnuAamc/g==
 
 "@mermaid-js/parser@^0.6.3":
   version "0.6.3"
