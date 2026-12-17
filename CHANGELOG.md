@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The JavaScript dependency update retains Excalidraw 0.18.1 alongside PDF.js 6.5.438.
+
 - The Rails app now launches its local worker from `agent_runtime/`. See [local agent setup](docs/local-agent-runtime.md) for the Python environment and inference settings.
 - SQLCipher migration verifies an encrypted replacement before swapping the database file and no longer creates a plaintext backup. Migration and rekeying check for open database handles. Test databases now live under `tmp/`.
 - Markdown diagrams keep their source available to copy, and tab switches preserve Turbo history.
@@ -25,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Infra reorganized under `infra/`: `Brewfile`, `Dockerfile`, `docker-compose.yml`, `Caddyfile*` and the launchd plist moved there; sidecars now live in `infra/services/{ocr,long_ocr,voice_id}` (was `ocr_service/`, `long_ocr_service/`, `services/voice_id/`). Run compose with `docker compose -f infra/docker-compose.yml ...`, `brew bundle --file=infra/Brewfile`, build the app image with `docker build -f infra/Dockerfile .`. Compose project name is pinned to `idea-app`, so containers and volumes keep their names. Map in `infra/README.md`.
 
 ### Added
+
+- API-created intake Submissions notify the user and link directly to the new Submission; appends stay quiet and duplicate source references return 409.
 
 - Repository security policy and private vulnerability reporting guidance, plus weekly Dependabot update configuration for maintained dependency manifests.
 - Render marked standalone HTML artifacts with inline JavaScript in an opaque sandbox, including nested source previews. Deny app-origin access, remote connections and form submissions; keep ordinary HTML script-free and annotatable.
