@@ -34,7 +34,7 @@ export OCR_SERVICE_TIMEOUT="${OCR_SERVICE_TIMEOUT:-900}"
 
 # Init rbenv
 export PATH="$HOME/.rbenv/bin:$HOME/.rbenv/shims:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
-eval "$(rbenv init - zsh)"
+eval "$(rbenv init - --no-rehash zsh)"
 
 cd "$APP_DIR"
 

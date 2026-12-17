@@ -52,7 +52,7 @@ for tool in rbenv node caddy; do
 done
 
 # --- Ruby ---
-eval "$(rbenv init - zsh)"
+eval "$(rbenv init - --no-rehash zsh)"
 if ! rbenv versions --bare | grep -qx "$RUBY_VERSION"; then
   echo "==> Installing Ruby $RUBY_VERSION (this takes a few minutes)..."
   rbenv install "$RUBY_VERSION"
