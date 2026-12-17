@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Updated the Rails server and image-processing gems, Mermaid, MediaPipe, HyperFormula, and the OCR, voice ID and agent dependencies. Voice ID now uses Python 3.15.
+- Updated the Rails server and image-processing gems, Mermaid, MediaPipe, HyperFormula, and the OCR, voice ID and agent dependencies. Voice ID stays on Python 3.14 because ONNX Runtime lacks a Python 3.15 Linux wheel.
 - Updated Excalidraw to 0.18.0-0d9da45 and adapted PNG export and drawing navigation to its API.
 
 - The Rails app now launches its local worker from `agent_runtime/`. See [local agent setup](docs/local-agent-runtime.md) for the Python environment and inference settings.
