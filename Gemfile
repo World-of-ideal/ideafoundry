@@ -13,7 +13,7 @@ gem "sprockets-rails"
 gem "sqlite3", "~> 2.10", force_ruby_platform: true
 
 # Use the Puma web server [https://github.com/puma/puma]
-gem "puma", "~> 8.0"
+gem "puma", "~> 8.2"
 
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"
@@ -52,7 +52,7 @@ gem "actionmailbox", "~> 8.1.4"
 gem "actiontext", "~> 8.1.4"
 
 # Image processing for Active Storage variants
-gem "image_processing", "~> 2.2"
+gem "image_processing", "~> 2.3"
 gem "ruby-vips", "~> 2.3"
 
 # ZIP file handling for exports
