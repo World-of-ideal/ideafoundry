@@ -402,14 +402,14 @@ DEPENDENCIES
   caxlsx
   debug
   dentaku (~> 4.0)
-  image_processing (~> 2.2)
+  image_processing (~> 2.3)
   importmap-rails
   jbuilder
   jsbundling-rails
   kaminari
   minitest (~> 6.1)
   minitest-mock
-  puma (~> 8.0)
+  puma (~> 8.2)
   rack-attack
   rails (~> 8.1.4)
   redcarpet (~> 3.6)

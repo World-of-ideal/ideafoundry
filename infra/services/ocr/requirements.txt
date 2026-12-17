@@ -1,6 +1,6 @@
-fastapi==0.163.2
-uvicorn[standard]==0.54.0
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
 beautifulsoup4>=4.15.0,<5
 pillow==13.0.0
-pymupdf==2.1
-surya-ocr==0.24.0
+pymupdf==2.2
+surya-ocr==0.24.1

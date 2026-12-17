@@ -1,0 +1,35 @@
+{
+  "round": 2,
+  "answers": [
+    {
+      "id": "Q7",
+      "verdict": "accept",
+      "text": "Any new API Submission \u2192 one Notification 'New intake: <title>' linking to the Submission. No notification on appends."
+    },
+    {
+      "id": "Q8",
+      "verdict": "accept",
+      "text": "Content-script widget everywhere it injects (all http/https/file). Blocked pages \u2192 same widget in a small extension window. Skip the chrome:// flag."
+    },
+    {
+      "id": "Q9",
+      "verdict": "accept",
+      "text": "Hidden until invoked. Shortcut (e.g. Alt+Shift+I, rebindable in chrome://extensions/shortcuts) + toolbar + right-click."
+    },
+    {
+      "id": "Q10",
+      "verdict": "accept",
+      "text": "Offscreen doc, ask once, attach lat/lng/accuracy. No reverse-geocode (would send location to a 3rd party)."
+    },
+    {
+      "id": "Q11",
+      "verdict": "accept",
+      "text": "As listed; title field optional."
+    },
+    {
+      "id": "Q12",
+      "verdict": "accept",
+      "text": "Add all four."
+    }
+  ]
+}
