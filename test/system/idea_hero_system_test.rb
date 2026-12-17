@@ -17,7 +17,7 @@ class IdeaHeroSystemTest < ApplicationSystemTestCase
   end
 
   def draw_rectangle
-    find(".excalidraw label.ToolIcon[title^='Rectangle']").click
+    find(".excalidraw .App-toolbar [data-testid='toolbar-rectangle']").click
     canvas = find(".excalidraw canvas.interactive")
     page.driver.browser.action.move_to(canvas.native, -100, -100).click_and_hold.move_by(150, 100).release.perform
   end
