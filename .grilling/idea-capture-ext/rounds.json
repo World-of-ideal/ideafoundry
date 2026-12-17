@@ -1,0 +1,112 @@
+[
+ {
+  "round": 1,
+  "questions": [
+   {
+    "id": "Q1",
+    "title": "Where does it live?",
+    "body": "You said copy the extension. Options:\n- New sibling repo `idea-capture-ext`, copy only shell pieces (settings/API key, service worker, widget styling); drop conversation extractors, artifact export, KB upload, remote queue.\n- Add an 'Idea capture' mode to `idea-chrome-ext`.\n- Full copy then delete.",
+    "recommended": "New sibling repo `idea-capture-ext`, cherry-pick shell pieces. Separate install, separate name ('IdeaFoundry \u00b7 Idea capture')."
+   },
+   {
+    "id": "Q2",
+    "title": "What does a capture become?",
+    "body": "Intake today = **Submission** (status pending) reviewed at `/ideas/intake`, created via `POST /api/v1/submissions` with Bearer API key. It is not an **Idea** until approved.\n\nSo one capture = one Submission with `source: \"chrome-extension\"`, title, body, files, `raw_data` holding context. Agree? Or should it bypass review and create an Idea directly?",
+    "recommended": "One capture = one pending Submission. No new endpoint; reuse existing API."
+   },
+   {
+    "id": "Q3",
+    "title": "Entry points (\"anywhere, anytime\")",
+    "body": "Content-script widgets can't run on `chrome://`, Web Store, PDF viewer, new-tab. Candidate entry points:\n- Toolbar popup (works everywhere)\n- Keyboard shortcut (opens popup)\n- Right-click menu: selection / image / link / page \u2192 prefilled capture\n- Floating on-page widget like the current ext",
+    "recommended": "Popup + shortcut + right-click menu. Skip the on-page floating widget (popup covers it, works on every page)."
+   },
+   {
+    "id": "Q4",
+    "title": "Auto-captured context",
+    "body": "Proposed auto fields in `raw_data`: page URL, page title, selected text, captured_at (ISO + timezone), browser/OS, referrer link if right-clicked.\n\n**Location**: needs geolocation permission prompt; extensions get it via offscreen doc. Precise vs coarse? Always vs opt-in?",
+    "recommended": "Auto: URL, title, selection, timestamp+tz. Location opt-in toggle in settings, off by default; when on, attach lat/lng + accuracy."
+   },
+   {
+    "id": "Q5",
+    "title": "Attachments",
+    "body": "Ways to attach:\n- Screenshot of visible tab (one click)\n- File picker (docs, images)\n- Paste image from clipboard\n- Right-click image \u2192 fetched and attached\n- Extra reference URLs (free list)\n\nAPI takes base64 files inside JSON; big files bloat. Size cap?",
+    "recommended": "All five. No extension-side cap; surface server 413/422 errors clearly."
+   },
+   {
+    "id": "Q6",
+    "title": "Offline / failure",
+    "body": "App unreachable (laptop off-network, `ideas.local` down). Options:\n- Fail, keep draft in popup\n- Local outbox in `chrome.storage`/IndexedDB, retry via alarms, badge count",
+    "recommended": "Local outbox with retry + badge. A captured idea must never be lost."
+   }
+  ]
+ },
+ {
+  "round": 2,
+  "questions": [
+   {
+    "id": "Q7",
+    "title": "Intake notification scope",
+    "body": "App already has `Notification.notify!(title:, body:, url:)`. Fire it when:\n- only Submissions with `source: \"chrome-extension\"`\n- any new Submission created through the API (all sources)\n\nAppending to an existing Submission: notify or not?",
+    "recommended": "Any new API Submission \u2192 one Notification 'New intake: <title>' linking to the Submission. No notification on appends."
+   },
+   {
+    "id": "Q8",
+    "title": "Content-script reach + bypasses",
+    "body": "Single user, unpacked install. Facts:\n- `chrome://` pages: injectable only with `chrome://flags/#extensions-on-chrome-urls` on + `chrome://*/*` in matches. Fragile, flag can vanish.\n- Web Store, built-in PDF viewer, other extensions' pages: **never** injectable, no bypass.\n- New-tab page: injectable only if the ext overrides newtab.\n\nOptions: content-script widget where possible; on blocked pages, the shortcut/toolbar opens the same widget in an extension window prefilled with that tab's URL/title.",
+    "recommended": "Content-script widget everywhere it injects (all http/https/file). Blocked pages \u2192 same widget in a small extension window. Skip the chrome:// flag."
+   },
+   {
+    "id": "Q9",
+    "title": "Widget visibility",
+    "body": "- Floating launcher always shown on every page (like current ext)\n- Hidden until invoked: shortcut, toolbar click, right-click menu",
+    "recommended": "Hidden until invoked. Shortcut (e.g. Alt+Shift+I, rebindable in chrome://extensions/shortcuts) + toolbar + right-click."
+   },
+   {
+    "id": "Q10",
+    "title": "Geolocation mechanics",
+    "body": "Asking from the content script prompts **per site** (page origin). Asking from an extension offscreen page prompts **once** for the extension origin.\n\nAt capture: read position (timeout ~5s); denied/timeout \u2192 capture without location, note it. Reverse-geocode to a place name?",
+    "recommended": "Offscreen doc, ask once, attach lat/lng/accuracy. No reverse-geocode (would send location to a 3rd party)."
+   },
+   {
+    "id": "Q11",
+    "title": "Title derivation",
+    "body": "Submission requires `title`. Widget has a title field; if empty use:\nfirst line of note \u2192 first ~80 chars of selection \u2192 page title.",
+    "recommended": "As listed; title field optional."
+   },
+   {
+    "id": "Q12",
+    "title": "Glossary terms",
+    "body": "GLOSSARY.md lacks intake terms. Proposed:\n- **Intake**: the review queue of pending Submissions at /ideas/intake.\n- **Submission**: an incoming item awaiting review; approval turns it into (or appends to) an Idea.\n- **Idea capture**: one user-initiated save from the Idea capture extension; becomes one Submission with its **Capture context** (URL, title, selection, time, location).\n- **Outbox**: the extension's local queue of captures not yet accepted by the app.",
+    "recommended": "Add all four."
+   }
+  ]
+ },
+ {
+  "round": 3,
+  "questions": [
+   {
+    "id": "Q13",
+    "title": "Outbox retry duplicates",
+    "body": "Retry after a timeout can double-create if the first POST actually landed. API already enforces unique `source` + `source_reference` and returns 409.\n\nPlan: each Idea capture gets a UUID at save time, sent as `source_reference`; a 409 on retry = already delivered \u2192 drop from Outbox.",
+    "recommended": "UUID `source_reference`, 409 counts as delivered."
+   },
+   {
+    "id": "Q14",
+    "title": "Settings",
+    "body": "Reuse the current ext's settings shape: IdeaFoundry address (default `https://ideas.local:8443`) + API key; Send disabled without a key (captures still go to the Outbox). Add: location toggle state, default priority (normal).",
+    "recommended": "As listed. Captures without a key wait in the Outbox until one is set."
+   }
+  ]
+ },
+ {
+  "round": 4,
+  "questions": [
+   {
+    "id": "Q15",
+    "title": "Shared understanding reached?",
+    "body": "- Repo: new `idea-capture-ext` ('IdeaFoundry \u00b7 Idea capture'), shell pieces copied from `idea-chrome-ext`\n- Idea capture \u2192 1 pending Submission via existing `POST /api/v1/submissions`, `source: chrome-extension`\n- App: Notification 'New intake: <title>' on any new API Submission (not on appends)\n- UI: content-script widget, hidden until shortcut/toolbar/right-click; blocked pages \u2192 extension window\n- Capture context in `raw_data`: URL, title, selection, time+tz, lat/lng/accuracy (offscreen geoloc, ask once, no reverse-geocode)\n- Attachments: screenshot, file picker, paste, right-click image, reference URLs; no ext cap; show 413/422\n- Title optional: note line 1 \u2192 selection \u2192 page title\n- Outbox: local queue, alarm retry, badge; UUID `source_reference`, 409 = delivered; no key \u2192 waits\n- Settings: address, API key, location toggle, default priority",
+    "recommended": "Yes"
+   }
+  ]
+ }
+]

@@ -1,0 +1,15 @@
+{
+  "round": 3,
+  "answers": [
+    {
+      "id": "Q13",
+      "verdict": "accept",
+      "text": "UUID `source_reference`, 409 counts as delivered."
+    },
+    {
+      "id": "Q14",
+      "verdict": "accept",
+      "text": "As listed. Captures without a key wait in the Outbox until one is set."
+    }
+  ]
+}

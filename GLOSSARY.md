@@ -57,3 +57,12 @@ Shared vocabulary for agents and contributors. User-facing setup lives in [docs/
 | **Typing lock** | Unlock by typing rhythm; cover pauses media and may clear HTTP cache after lock. |
 | **Voice ID** | Local speech-to-text sidecar for voice-based unlock (not KB transcription). |
 | **SQLCipher** | Encrypted SQLite used in production. |
+## Intake and capture
+
+| Term | Meaning |
+|------|---------|
+| **Intake** | Review queue of pending Submissions at `/ideas/intake`. |
+| **Submission** | Incoming item awaiting review; approval turns it into (or appends it to) an Idea. |
+| **Idea capture** | One user-initiated save from the Idea capture extension; becomes one Submission carrying its Capture context. |
+| **Capture context** | Facts recorded automatically with an Idea capture: page URL, page title, selected text, time and timezone, optional location. |
+| **Outbox** | The extension's local queue of Idea captures not yet accepted by the app. |

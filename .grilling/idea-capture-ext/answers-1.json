@@ -1,0 +1,35 @@
+{
+  "round": 1,
+  "answers": [
+    {
+      "id": "Q1",
+      "verdict": "accept",
+      "text": "New sibling repo `idea-capture-ext`, cherry-pick shell pieces. Separate install, separate name ('IdeaFoundry \u00b7 Idea capture')."
+    },
+    {
+      "id": "Q2",
+      "verdict": "modify",
+      "text": "One capture = one pending Submission. No new endpoint; reuse existing API. Also it needs to add a notification to the main app."
+    },
+    {
+      "id": "Q3",
+      "verdict": "modify",
+      "text": "WE are looking for content-scripts not popups here. Any bypasses given this will run only on a single user and not deploy to the chrome web store?\n"
+    },
+    {
+      "id": "Q4",
+      "verdict": "modify",
+      "text": "Auto: URL, title, selection, timestamp+tz, use geoloc ask for the permission once."
+    },
+    {
+      "id": "Q5",
+      "verdict": "accept",
+      "text": "All five. No extension-side cap; surface server 413/422 errors clearly."
+    },
+    {
+      "id": "Q6",
+      "verdict": "accept",
+      "text": "Local outbox with retry + badge. A captured idea must never be lost."
+    }
+  ]
+}
