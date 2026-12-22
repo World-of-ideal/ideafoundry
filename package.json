@@ -8,7 +8,7 @@
     "verify:excalidraw-local-only": "node scripts/check_excalidraw_bundle.mjs"
   },
   "dependencies": {
-    "3d-force-graph": "^1.80.2",
+    "3d-force-graph": "^1.81.0",
     "@excalidraw/excalidraw": "0.18.0-0d9da45",
     "@mediapipe/tasks-vision": "1.4.0",
     "@rails/actioncable": "^8.1.401",

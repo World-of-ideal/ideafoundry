@@ -2,16 +2,16 @@
 # yarn lockfile v1
 
 
-"3d-force-graph@^1.80.2":
-  version "1.80.3"
-  resolved "https://registry.yarnpkg.com/3d-force-graph/-/3d-force-graph-1.80.3.tgz#8b8909929f5084b57983c7badfc1ed6e66a74948"
-  integrity sha512-FGCzWpd519k2yLHraEVbSej3MG0JBXMNYrk4SpeYwCdDwJAL67o19ySkQAHqp6GXGc1CRGYxDAqwDB7uYSSbFQ==
+"3d-force-graph@^1.81.0":
+  version "1.81.0"
+  resolved "https://registry.yarnpkg.com/3d-force-graph/-/3d-force-graph-1.81.0.tgz#2054a1e91053a1c382c93f16e4f86b52c638ed1f"
+  integrity sha512-asCV1edNX3A07MvnG4lP4C8fylGGJWtkAaE6BEKYnoQfs8Zaqpv78vPk8umoXoTt/2dZxsibPEzPBC1KaYW/NA==
   dependencies:
     accessor-fn "1"
     kapsule "^1.16"
     three ">=0.179 <1"
-    three-forcegraph "1"
-    three-render-objects "^1.41"
+    three-forcegraph "^1.44"
+    three-render-objects "^1.46"
 
 "@antfu/install-pkg@^2.0.1":
   version "2.1.0"
@@ -2157,7 +2157,7 @@ fill-range@^7.1.1:
   dependencies:
     to-regex-range "^5.0.1"
 
-float-tooltip@^1.7:
+float-tooltip@^1.8:
   version "1.8.1"
   resolved "https://registry.yarnpkg.com/float-tooltip/-/float-tooltip-1.8.1.tgz#4149dd5b71f771abb659af087fb7b1e0fc7e87fa"
   integrity sha512-22kaJTMB6YVKUKzbyzTI2v23RTI3sE3bkRRidUbmQZbcotnUuWLDTOs8l6STfvjJtDkEtfRs9IMMELnfXMORsA==
@@ -2235,6 +2235,11 @@ import-meta-resolve@^4.2.0:
   version "4.2.0"
   resolved "https://registry.yarnpkg.com/import-meta-resolve/-/import-meta-resolve-4.2.0.tgz#08cb85b5bd37ecc8eb1e0f670dc2767002d43734"
   integrity sha512-Iqv2fzaTQN28s/FwZAoFq0ZSs/7hMAHJVX+w8PZl3cY19Pxk6jFFalxQoIfW2826i/fDLXv8IiEZRIT0lDuWcg==
+
+index-array-by@1:
+  version "1.4.2"
+  resolved "https://registry.yarnpkg.com/index-array-by/-/index-array-by-1.4.2.tgz#d6f82e9fbff3201c4dab64ba415d4d2923242fea"
+  integrity sha512-SP23P27OUKzXWEC/TOyWlwLviofQkCSCKONnc62eItjp69yCZZPqDQtr3Pw5gJDnPeUMqExmKydNZaJO0FU9pw==
 
 inherits@^2.0.3, inherits@~2.0.3:
   version "2.0.4"
@@ -2436,10 +2441,10 @@ ngraph.events@^1.0.0, ngraph.events@^1.4.0:
   resolved "https://registry.yarnpkg.com/ngraph.events/-/ngraph.events-1.4.0.tgz#3153c0a5760172c744f7b2dbc5a3d8a72703e357"
   integrity sha512-NeDGI4DSyjBNBRtA86222JoYietsmCXbs8CEB0dZ51Xeh4lhVl1y3wpWLumczvnha8sFQIW4E0vvVWwgmX2mGw==
 
-ngraph.forcelayout@3:
-  version "3.3.1"
-  resolved "https://registry.yarnpkg.com/ngraph.forcelayout/-/ngraph.forcelayout-3.3.1.tgz#981e1baee5e0593c490bc27219169f9cedfa4f8b"
-  integrity sha512-MKBuEh1wujyQHFTW57y5vd/uuEOK0XfXYxm3lC7kktjJLRdt/KEKEknyOlc6tjXflqBKEuYBBcu7Ax5VY+S6aw==
+"ngraph.forcelayout@3 - 4":
+  version "4.0.0"
+  resolved "https://registry.yarnpkg.com/ngraph.forcelayout/-/ngraph.forcelayout-4.0.0.tgz#9580412bb725065a13d888d672dbab5207938f89"
+  integrity sha512-p6hBA/F+K412zbBBx1pvAHhydH11jhjT7IPI850PTNFbCKy7FpOny2Rk6PihSjt+91w5TFvgqpets0lOZONexg==
   dependencies:
     ngraph.events "^1.0.0"
     ngraph.merge "^1.0.0"
@@ -2808,10 +2813,10 @@ stylis@^4.3.6:
   resolved "https://registry.yarnpkg.com/stylis/-/stylis-4.4.0.tgz#c5846c9345f4bfc51bd0cbd7ca35a0744f485a5d"
   integrity sha512-5Z9ZpRzfuH6l/UAvCPAPUo3665Nk2wLaZU3x+TLHKVzIz33+sbJqbtrYoC3KD4/uVOr2Zp+L0LySezP9OHV9yA==
 
-three-forcegraph@1:
-  version "1.43.6"
-  resolved "https://registry.yarnpkg.com/three-forcegraph/-/three-forcegraph-1.43.6.tgz#bf3865ad94019b36dc7b0a7d07a2db37cbc8b73e"
-  integrity sha512-fayF9Cn6XfSUJOcKUcJ1tg8EQEHP9X3wELzNX/Ik3TxnbHTfYuEFspSld7GvK8RwEpsyoJaPbfEGgMTJoiywYg==
+three-forcegraph@^1.44:
+  version "1.44.5"
+  resolved "https://registry.yarnpkg.com/three-forcegraph/-/three-forcegraph-1.44.5.tgz#0ed7bc2b8990fc7f9d26b7f7a8a4fa853e99457f"
+  integrity sha512-5F8lZojFz6dGj4MToe/kPzoU+Rnhtkf2XfR57i9Ps3hshXBgn3xv20IOQj8QkBpJbp7vZTTU1FHWnT8bw7u6OQ==
   dependencies:
     accessor-fn "1"
     d3-array "1 - 3"
@@ -2819,19 +2824,20 @@ three-forcegraph@1:
     d3-scale "1 - 4"
     d3-scale-chromatic "1 - 3"
     data-bind-mapper "1"
+    index-array-by "1"
     kapsule "^1.16"
-    ngraph.forcelayout "3"
+    ngraph.forcelayout "3 - 4"
     ngraph.graph "20"
     tinycolor2 "1"
 
-three-render-objects@^1.41:
-  version "1.46.0"
-  resolved "https://registry.yarnpkg.com/three-render-objects/-/three-render-objects-1.46.0.tgz#2899996b09d7c88de3b625a6efecfe97cdcd4776"
-  integrity sha512-hEUQyhqm9a8Y/H/XlHVaYj6IHukcZ+IdxIKiOAcvbXCQFjhhxjz3/Vc7tIlW98bFZE8d//ZIR/1/EPHLCA7VAg==
+three-render-objects@^1.46:
+  version "1.46.1"
+  resolved "https://registry.yarnpkg.com/three-render-objects/-/three-render-objects-1.46.1.tgz#6b057ef079f7d6a7176b6ebe71622c9ce340b4cc"
+  integrity sha512-uVp9/JwHkPcyckk79nRFdleKytv0aNjHz7xzJePMdRH2+arpgOlfdn0C7Xlo8LlRBvzGrYrPLjh3XIy4ShKmOg==
   dependencies:
     "@tweenjs/tween.js" "18 - 25"
     accessor-fn "1"
-    float-tooltip "^1.7"
+    float-tooltip "^1.8"
     kapsule "^1.16"
     polished "4"
 
