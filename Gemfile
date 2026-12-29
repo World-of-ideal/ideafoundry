@@ -56,7 +56,7 @@ gem "image_processing", "~> 2.3"
 gem "ruby-vips", "~> 2.3"
 
 # ZIP file handling for exports
-gem "rubyzip", "~> 3.7"
+gem "rubyzip", "~> 3.9"
 
 # Pagination
 gem "kaminari"
